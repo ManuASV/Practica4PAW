@@ -121,3 +121,38 @@ Authorization: Bearer {{loginAdmin.response.body.$.token}}
 ### Borrar cliente con token de Agente: 403. Con el de Admin: 204 (o 404/409 según el cliente).
 DELETE {{host}}/api/clientes/1
 Authorization: Bearer {{loginAgente.response.body.$.token}}
+
+### Login como Supervisor
+# @name loginSupervisor
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "correo": "supervisor@soporte.local", "password": "Soporte2026!" }
+
+### ===== PRÁCTICA 4: PUT /api/clientes/{id} solo para Admin y Supervisor =====
+### 1) Sin token: 401
+PUT {{host}}/api/clientes/1
+Content-Type: application/json
+
+{ "nombre": "Ana Pérez", "correo": "ana@ejemplo.com", "telefono": "88880001", "empresa": "Café Aurora" }
+
+### 2) Con el token de un Agente: 403
+PUT {{host}}/api/clientes/1
+Content-Type: application/json
+Authorization: Bearer {{loginAgente.response.body.$.token}}
+
+{ "nombre": "Ana Pérez", "correo": "ana@ejemplo.com", "telefono": "88880001", "empresa": "Café Aurora" }
+
+### 3) Con el token de un Supervisor: 204 (o 404 si el cliente no existe)
+PUT {{host}}/api/clientes/1
+Content-Type: application/json
+Authorization: Bearer {{loginSupervisor.response.body.$.token}}
+
+{ "nombre": "Ana Pérez", "correo": "ana@ejemplo.com", "telefono": "88880001", "empresa": "Café Aurora" }
+
+### 4) Con el token de un Admin: 204 (o 404 si el cliente no existe)
+PUT {{host}}/api/clientes/1
+Content-Type: application/json
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+{ "nombre": "Ana Pérez", "correo": "ana@ejemplo.com", "telefono": "88880001", "empresa": "Café Aurora" }
